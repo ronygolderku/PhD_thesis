@@ -1,0 +1,76 @@
+---
+title: "Long-Term Changes of Phytoplankton in the Southern Ocean"
+author: "Md Rony Golder"
+date: "August 2026"
+site: bookdown::bookdown_site
+documentclass: book
+bibliography: references.bib
+csl: nature.csl
+link-citations: yes
+nocite: '@*'
+description: "PhD Thesis - Long-Term Changes of Phytoplankton in the Southern Ocean"
+---
+
+# Preface {-}
+
+<div style="text-align: center; margin: 4rem auto; max-width: 700px;">
+
+<p style="font-size: 1.3rem; font-weight: 600; margin-bottom: 2rem;">School of Earth and Planetary Science</p>
+
+<p style="font-size: 2rem; font-weight: 700; line-height: 1.3; margin: 2rem 0; color: #002B4D;">Long-Term Changes of Phytoplankton in the Southern Ocean</p>
+
+<p style="font-size: 1.4rem; font-weight: 600; margin: 2rem 0;">Md Rony Golder</p>
+
+<p style="font-size: 1rem; margin: 1rem 0;">ORCID: 0000-0002-6863-139X</p>
+
+<p style="font-size: 1.1rem; margin: 3rem 0 1rem 0;">This thesis is presented for the Degree of</p>
+
+<p style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0;">Doctor of Philosophy</p>
+
+<p style="font-size: 1.1rem; margin: 1rem 0;">of</p>
+
+<p style="font-size: 1.5rem; font-weight: 700; margin: 1rem 0;">Curtin University</p>
+
+<p style="font-size: 1.2rem; margin: 3rem 0;">August 2026</p>
+
+</div>
+
+# Declaration {-}
+
+*To the best of my knowledge and belief this thesis contains no material previously published by any other person except where due acknowledgment has been made.*
+
+*This thesis contains no material which has been accepted for the award of any other degree or diploma in any university.*
+
+**Signature:** Md Rony Golder
+
+**Date:** 17 August 2026
+
+# Abstract {-}
+
+The Southern Ocean represents less than 20% of the world ocean area, yet it plays a disproportionate role in regulating Earth's climate through its control on heat transport, air-sea CO~2~ exchange and marine primary productivity. The latter is driven by phytoplankton, yet their long-term changes and their physical drivers remain poorly constrained in the Southern Ocean due to limited observations, strong regional heterogeneity, and large uncertainties in Earth System Models projections. This thesis addresses this challenge by integrating multi-decadal satellite observations, statistical analyses, deep learning reconstructions, and Earth System Model (ESM) projections to provide a comprehensive assessment of phytoplankton variability and change in the Southern Ocean.
+
+Using 26 years (1998-2023) of satellite-derived Chlorophyll-a (Chl-a), this study first quantifies seasonal and interannual variability across the frontal systems that structure the Southern Ocean into distinct oceanographic regimes. Summer Chl-a concentrations are nearly twice larger than winter values, and a coherent 5-6-year oscillation emerges across much of the basin. Approximately 60% of the Southern Ocean shows increasing Chl-a over the satellite era, particularly in coastal and southern boundary regions. Among the large-scale environmental drivers examined, sea surface temperature emerges as the dominant control, while mixed layer depth, wind speed, and light availability exert regionally dependent influences.
+
+During the analysis of long-term Chl-a trends, however, it became evident that a substantial portion of the observed variability could not be explained solely by these physical drivers. The temporal evolution of Chl-a displayed a striking correspondence with changes in sea ice extent. Although sea ice was not originally a primary objective of this thesis, this emerging pattern motivated a focused investigation into its role as a modulator of phytoplankton variability.
+
+Explicit examination of sea ice dynamics reveals that Antarctic summer sea ice extent has declined at a rate several times faster than winter sea ice, marking a pronounced post-2015 regime shift. Positive sea ice extent anomalies are found to precondition the upper ocean for enhanced phytoplankton growth in the following year, particularly in coastal and southern boundary regions, likely through meltwater-induced stabilization. Conversely, recent sea ice losses are associated with reduced Chl-a and a transition toward a low-ice, low-productivity regime. These findings demonstrate that sea ice variability exerts a strong, spatially structured, and lagged influence on phytoplankton dynamics, complementing and, in some regions, amplifying the earlier-identified physical drivers.
+
+Having established the relationships between Chl-a and its key environmental controls, the thesis then advances beyond correlation-based analyses by introducing a deep learning framework to better resolve the coupled physical-biological dynamics. A U-Net convolutional neural network is developed to generate Southern Ocean Chl-a fields using satellite and reanalysis datasets. The Chl fields produced by this model successfully match observed spatial patterns, seasonal cycles, and interannual variability, with particularly strong performance in the Pacific sector. Explainability analyses identify sea surface temperature and sea level anomaly as the most influential predictors, underscoring the roles of stratification and mesoscale circulation in regulating phytoplankton biomass. This approach not only improves spatial continuity in data-sparse regions but also provides a physically interpretable bridge between environmental forcing and biological response.
+
+Building on this framework, the trained neural network is subsequently fed with future projections of physical parameters from four CMIP6 Earth System Models under low-, intermediate-, and high-emission scenarios. In contrast to the divergent and often contradictory responses of these ESMs in terms of chlorophyll, the observation-constrained Chl-a projections reveal consistent basin-wide declines in the Southern Ocean under all scenarios, with the magnitude of decline intensifying under higher emissions. Under the high-emission scenario, more than 90% of the basin exhibits negative trends by the end of the century. These projected declines are primarily driven by warming-induced stratification, shoaling mixed layers, reduced nutrient supply, and altered light conditions.
+
+Taken together, these findings provide a unified, multi-scale perspective on Southern Ocean phytoplankton variability and change. By combining long-term observations, targeted analysis of sea ice dynamics, machine learning reconstruction, and climate projections, this thesis advances understanding of the physical controls governing phytoplankton ecosystems and reduces uncertainty in future projections. The results highlight the critical role of sea ice and frontal systems in shaping biological productivity and demonstrate that future Southern Ocean ecosystems are highly sensitive to emission pathways. Sustained monitoring and climate mitigation are therefore essential to preserve the productivity and carbon-sequestration capacity of this climatically pivotal region.
+
+# Acknowledgements {-}
+
+I would like to express my sincere gratitude to my principal supervisor, Professor David Antoine, Head of the Remote Sensing and Satellite Research Group at Curtin University, for providing me with the opportunity to undertake this research under the Australian Research Council (ARC) Special Research Initiative, Australian Centre for Excellence in Antarctic Science (Project Number: SR200100008). I also gratefully acknowledge the support of the Curtin Higher Degree by Research (HDR) Scholarship, awarded under Curtin Research Project RES-62339, which funded my PhD research program. I am deeply thankful for Professor Antoine's guidance, encouragement, and consistent support throughout my doctoral studies, which extended well beyond formal supervisory responsibilities. His leadership and mentorship were instrumental in shaping both my research and academic development.
+
+I would like to acknowledge my co-supervisors and collaborators for their valuable contributions to this research. I sincerely thank Professor Peter Strutton (University of Tasmania) and Dr Alex Sengupta (University of New South Wales) for their insightful feedback, constructive comments, and scientific discussions, which significantly strengthened the quality and direction of this work. I am also grateful to Professor Peter Fearns (Curtin University) for his constructive discussions and valuable feedback throughout the research process.
+
+I extend my sincere thanks to Dr Elodie Martinez (IRD, France) for her guidance in understanding deep learning methodologies and their application to Southern Ocean research. I gratefully acknowledge the support of the ISBlue Mobility Scholarship, which enabled my one-month research stay at the University of Western Brittany. I also thank Dr Etienne Pauthenet for providing technical support during my stay, particularly in relation to implementing machine learning approaches for Southern Ocean applications. In addition, I am grateful to Professor Matthieu Lengaigne for his guidance during the climate projection phase of this research.
+
+This research was supported by high-performance computing resources provided by the Pawsey Supercomputing Research Centre, through access to the Nimbus Cloud Computing System, which is funded by the Australian Government and the Government of Western Australia. The use of these facilities was essential for data processing, numerical analysis, and machine learning experiments conducted in this study.
+
+I gratefully acknowledge the data providers that made this research possible, including the European Space Agency (ESA) and Copernicus Marine Service for GlobColour ocean colour products; CCMP for wind data; ARMOR3D mixed-layer depth data; GHRSST sea surface temperature products; CLS sea level anomaly data; CMIP6 climate model simulations; Southern Ocean frontal datasets; and NSIDC sea ice concentration data. Their open-access data products were fundamental to the analyses presented in this thesis.
+
+Finally, I express my deepest appreciation to my family for their continuous encouragement and support throughout my PhD journey. I dedicate this thesis to my beloved wife, Afra Tanjim Shammi, for her patience, kindness, and unwavering support during my doctoral studies.

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 4 Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton | Long-Term Changes of Phytoplankton in the Southern Ocean</title>
+<meta name="author" content="Md Rony Golder">
+<meta name="description" content="This chapter is an edited version of the manuscript submitted to Remote Sensing of Environment.  4.1 Abstract Southern Ocean plays a crucial role in global climate regulation and carbon cycling;...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Chapter 4 Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton | Long-Term Changes of Phytoplankton in the Southern Ocean">
+<meta property="og:type" content="book">
+<meta property="og:description" content="This chapter is an edited version of the manuscript submitted to Remote Sensing of Environment.  4.1 Abstract Southern Ocean plays a crucial role in global climate regulation and carbon cycling;...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 4 Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton | Long-Term Changes of Phytoplankton in the Southern Ocean">
+<meta name="twitter:description" content="This chapter is an edited version of the manuscript submitted to Remote Sensing of Environment.  4.1 Abstract Southern Ocean plays a crucial role in global climate regulation and carbon cycling;...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Source_Sans_Pro-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.9.0/transition.js"></script><script src="libs/bs3compat-0.9.0/tabs.js"></script><script src="libs/bs3compat-0.9.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<style type="text/css">
+    /* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+          margin-bottom: 0em;
+        }
+    .hanging div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }
+  </style>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Long-Term Changes of Phytoplankton in the Southern Ocean</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Preface</a></li>
+<li><a class="" href="declaration.html">Declaration</a></li>
+<li><a class="" href="abstract.html">Abstract</a></li>
+<li><a class="" href="acknowledgements.html">Acknowledgements</a></li>
+<li><a class="" href="general-introduction-and-literature-review.html"><span class="header-section-number">1</span> General introduction and literature review</a></li>
+<li><a class="" href="physical-drivers-of-long-term-chlorophyll-a-variability-in-the-southern-ocean.html"><span class="header-section-number">2</span> Physical Drivers of Long-term Chlorophyll-a Variability in the Southern Ocean</a></li>
+<li><a class="" href="sea-ice-extent-anomalies-impact-interannual-variability-of-phytoplankton-chlorophyll-a-in-southern-ocean-frontal-zones.html"><span class="header-section-number">3</span> Sea Ice Extent Anomalies Impact Interannual Variability of Phytoplankton Chlorophyll-a in Southern Ocean Frontal Zones</a></li>
+<li><a class="active" href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html"><span class="header-section-number">4</span> Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton</a></li>
+<li><a class="" href="future-trajectories-of-southern-ocean-phytoplankton-under-varied-climate-change-scenarios.html"><span class="header-section-number">5</span> Future Trajectories of Southern Ocean Phytoplankton Under Varied Climate Change Scenarios</a></li>
+<li><a class="" href="conclusions-2.html"><span class="header-section-number">6</span> Conclusions</a></li>
+<li><a class="" href="references.html">References</a></li>
+<li><a class="" href="appendix-a.html"><span class="header-section-number">7</span> Appendix A</a></li>
+<li><a class="" href="appendix-b-statement-of-contributions-by-co-authors.html"><span class="header-section-number">8</span> Appendix B: Statement of Contributions by Co-Authors</a></li>
+</ul>
+
+        <div class="book-extra">
+          
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton" class="section level1" number="4">
+<h1>
+<span class="header-section-number">4</span> Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton<a class="anchor" aria-label="anchor" href="#deep-learning-based-reconstruction-of-southern-ocean-phytoplankton"><i class="fas fa-link"></i></a>
+</h1>
+<p>This chapter is an edited version of the manuscript submitted to <em>Remote
+Sensing of Environment</em>.</p>
+<div id="abstract-3" class="section level2" number="4.1">
+<h2>
+<span class="header-section-number">4.1</span> Abstract<a class="anchor" aria-label="anchor" href="#abstract-3"><i class="fas fa-link"></i></a>
+</h2>
+<p><em>Southern Ocean plays a crucial role in global climate regulation and
+carbon cycling; however, long-term phytoplankton dynamics remain poorly
+understood due to the limited availability of satellite observations.
+Here, we apply a U-Net–based deep learning framework that integrates
+satellite and reanalysis data to reconstruct surface Chlorophyll-a
+concentrations (Chl-a) based on physical predictors across the Southern
+Ocean (30°S–85°S) from 2003 to 2017. Using a Mean Absolute Error (MAE)
+loss function, R² between satellite and reconstructed Chl-a reaches up
+to 0.73 mg m⁻³ and RMSE 0.35 mg m⁻³. The reconstructed Chl-a fields
+reproduce observed spatial gradients and seasonal bloom cycles, with the
+highest skill in the Pacific sector. A permutation feature importance
+analysis identifies sea surface temperature as the strongest statistical
+predictor (~40%), followed by sea level anomaly and photosynthetically
+available radiation, suggesting model sensitivity to spatially coherent,
+dynamic, and light-related variability rather than direct mechanistic
+attribution. This study presents the first high-resolution, explainable
+deep learning reconstruction of phytoplankton variability in the
+Southern Ocean, bridging physical and biological observations to support
+improved biogeochemical modelling, ecosystem management, and projections
+of carbon sequestration under climate change.</em></p>
+</div>
+<div id="introduction-2" class="section level2" number="4.2">
+<h2>
+<span class="header-section-number">4.2</span> Introduction<a class="anchor" aria-label="anchor" href="#introduction-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>The Southern Ocean plays a pivotal role in regulating the global climate
+and carbon cycling; yet its biological dynamics remain among the least
+understood due to limitations in observational and modelling efforts.
+Phytoplankton, the microscopic autotrophs at the basis of the oceanic
+food web, play a central role in regulating Southern Ocean phytoplankton
+variability, contributing significantly to carbon sequestration and
+ecosystem dynamics (<a href="#id__ENREF_58">Deppeler &amp; Davidson, 2017</a>; <a href="#id__ENREF_95">Hauck et
+al., 2023</a>). Monitoring phytoplankton biomass, commonly
+estimated via Chlorophyll-a concentration (Chl-a), is therefore
+essential for understanding ocean health and climate feedback.</p>
+<p>Since 1997, satellite ocean-colour missions have offered valuable
+insights into seasonal and interannual dynamics of phytoplankton
+biomass. However, these satellite records are relatively short and
+insufficient for capturing low-frequency or multi-decadal-scale
+variability, which is essential for understanding long-term ecological
+trends and climate impacts (<a href="#id__ENREF_137">Martinez et al., 2009</a>). To
+address this limitation, recent research has increasingly adopted
+machine learning (ML) techniques to reconstruct extended Chl-a time
+series using physical oceanographic and atmospheric variables derived
+from satellite and numerical models (<a href="#id__ENREF_138">Martinez, Brini, et al.,
+2020</a>; <a href="#id__ENREF_139">Martinez, Gorgues, et al., 2020</a>;
+<a href="#id__ENREF_160">Navarra et al., 2025</a>; <a href="#id__ENREF_169">E. Pauthenet et al.,
+2024</a>; <a href="#id__ENREF_191">Roussillon et al., 2023</a>).</p>
+<p>Two core challenges hinder biogeochemical studies in this region: first,
+the difficulty in projecting long-term nutrient cycling patterns
+(<a href="#id__ENREF_38">Buchovecky et al., 2023</a>), and second, identifying the key
+physical mechanisms that drive phytoplankton variability (<a href="#id__ENREF_101">Henley et
+al., 2020</a>). Traditionally, these challenges have been
+addressed using coupled physical-biogeochemical models at global (<a href="#id__ENREF_218">Stock
+et al., 2020</a>) and regional (<a href="#id__ENREF_61">Doney, 1999</a>).
+However, these models typically suffer from coarse spatial resolution
+and rely on empirically derived parameters, which limit their accuracy
+and generalizability. Moreover, model biases often make it difficult to
+confidently link observed biological changes to specific physical
+drivers.</p>
+<p>Early ML efforts employed Support Vector Regression (SVR) and
+Multi-Layer Perceptrons (MLPs) to predict Chl-a from surface drivers
+such as sea surface temperature (SST), sea level anomaly (SLA), wind
+stress, and shortwave radiation (<a href="#id__ENREF_138">Martinez, Brini, et al.,
+2020</a>; <a href="#id__ENREF_139">Martinez, Gorgues, et al., 2020</a>).
+These models successfully captured large-scale spatial patterns and time
+variability but underestimated trend amplitudes. More recently,
+multi-mode Convolutional Neural Networks (CNNs) have been introduced to
+enhance the reconstruction and interpretability of Chl-a variability by
+learning region-specific patterns (<a href="#id__ENREF_191">Roussillon et al.,
+2023</a>). Here we use a U-Net architecture, a deep
+convolutional encoder–decoder network originally designed for image
+segmentation (<a href="#id__ENREF_190">Ronneberger et al., 2015</a>), which excels at
+pixel-wise reconstruction and spatial feature learning. Unlike prior CNN
+approaches, U-Net enables hierarchical feature extraction and
+full-resolution output, making it well-suited to capturing the complex,
+multiscale physical–biogeochemical interactions characteristic of
+high-latitude oceans.</p>
+<p>This study addresses key limitations in phytoplankton monitoring by
+applying a U-Net deep learning framework to reconstruct monthly Chl-a
+fields at 1/4° resolution across the Southern Ocean from 2003 to 2017.
+The model is trained on satellite and reanalysis data and evaluated
+across ocean sectors, seasons, and time periods to assess its
+generalisation capability. To interpret the influence of physical
+predictos such as SST, SLA, wind speed, photosynthetically available
+radiation (PAR), and mixed layer depth (MLD), we employ
+permutation-based explainability tools. We evaluate whether these
+predictors provide statistically distinguishable information for Chl-a
+reconstruction and whether model sensitivity varies across Southern
+Ocean regions. By combining high-resolution reconstruction with
+explainability analysis, this framework offers robust predictions and
+insights into the physical-biogeochemical coupling that governs
+phytoplankton variability. These advances support improved
+biogeochemical modelling, ecosystem management (e.g., fisheries and
+protected areas), and climate mitigation strategies through better
+projections of oceanic carbon sequestration under future warming
+scenarios.</p>
+</div>
+<div id="data-and-methods-2" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> Data and Methods<a class="anchor" aria-label="anchor" href="#data-and-methods-2"><i class="fas fa-link"></i></a>
+</h2>
+<div id="physical-predictors-and-chl-a-variables" class="section level3" number="4.3.1">
+<h3>
+<span class="header-section-number">4.3.1</span> Physical predictors and Chl-a variables<a class="anchor" aria-label="anchor" href="#physical-predictors-and-chl-a-variables"><i class="fas fa-link"></i></a>
+</h3>
+<p>Phytoplankton growth in the upper ocean is primarily governed by light
+and nutrient availability, both of which are modulated by physical
+oceanographic processes. To capture these influences, we use a set of
+physical predictors that represent key bottom-up controls on
+phytoplankton variability (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref217988237">Table 4.1</a>). These include
+sea surface temperature (SST), sea level anomaly (SLA), mixed layer
+depth (MLD), photosynthetically available radiation (PAR), and surface
+wind speed. The target variable is surface Chl-a derived from merged
+satellite products.</p>
+<p><span id="id__Ref217988237" class="anchor"></span>Table 4.1. Chlorophyll-a and environmental
+predictors used for satellite‑based training, their ecological
+relevance, data products, and native spatio‑temporal resolution. Here,
+chlorophyll‑a concentratuion (Chl‑a) from GlobColour; sea surface
+temperature (SST) from the Group for High Resolution Sea Surface
+Temperature (GHRSST); sea level anomaly (SLA) from the Copernicus Marine
+Environment Monitoring Service (CMEMS; product generated by Collecte
+Localisation Satellites, CLS); mixed layer depth (MLD) from CMEMS;
+photosynthetically available radiation (PAR) from the Moderate
+Resolution Imaging Spectroradiometer (MODIS); and wind speed (WS) from
+the Cross‑Calibrated Multi‑Platform (CCMP) winds.</p>
+<div class="inline-table"><table style="width:98%;" class="table table-sm">
+<colgroup>
+<col width="23%">
+<col width="28%">
+<col width="25%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Parameter</th>
+<th align="left">Relevance to Chl-a
+variability</th>
+<th align="left">Product &amp; Citation</th>
+<th align="left">Spatio-temporal
+resolution</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Chlorophyll-a
+concentration
+(Chl-a)</td>
+<td align="left">Proxy for phytoplankton
+biomass</td>
+<td align="left">GlobColour-CMEMS
+(<a href="#id__ENREF_49">CMEMS,
+2023a</a>;
+<a href="#id__ENREF_81">Garnesson et al.,
+2019</a>)</td>
+<td align="left">Daily, 4 km</td>
+</tr>
+<tr class="even">
+<td align="left">Sea Surface
+Temperature (SST)</td>
+<td align="left">Associated with thermal
+conditions and potential
+effects on phytoplankton
+metabolic rates
+(<a href="#id__ENREF_131">Lewandowska et al.,
+2014</a>;
+<a href="#id__ENREF_137">Martinez et al.,
+2009</a>)</td>
+<td align="left">GHRSST SST (<a href="#id__ENREF_88">Good et
+al.,
+2020</a>)</td>
+<td align="left">Daily, 0.05°</td>
+</tr>
+<tr class="odd">
+<td align="left">Sea Level Anomaly
+(SLA)</td>
+<td align="left">Reflects
+thermocline/pycnocline
+depth and stratification
+(<a href="#id__ENREF_248">Wilson &amp; Adamec,
+2001</a>)</td>
+<td align="left">AVISO CLS (<a href="#id__ENREF_180">Pujol &amp;
+Mertz,
+2024</a>)</td>
+<td align="left">Daily, 0.125°</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Layer Depth
+(MLD)</td>
+<td align="left">Represents upper-ocean
+mixing depth and and
+potential light
+exposure, and mixing
+(<a href="#id__ENREF_42">Carranza &amp; Gille,
+2015</a>)</td>
+<td align="left">ARMOR3D MLD (<a href="#id__ENREF_50">CMEMS,
+2023b</a>)</td>
+<td align="left">Monthly, 0.25°</td>
+</tr>
+<tr class="odd">
+<td align="left">Photosynthetically
+Available Radiation
+(PAR)</td>
+<td align="left">Controls photosynthetic
+activity (<a href="#id__ENREF_196">Sakamoto et
+al., 2011</a>)</td>
+<td align="left">MODIS PAR (<a href="#id__ENREF_76">Frouin et
+al.,
+2003</a>)</td>
+<td align="left">Monthly, 4 km</td>
+</tr>
+<tr class="even">
+<td align="left">Wind Speed (WS)</td>
+<td align="left">Influences surface
+fluxes, Ekman pumping,
+and MLD variability
+(<a href="#id__ENREF_109">Hopkins et al.,
+2021</a>)</td>
+<td align="left">CCMP Wind (<a href="#id__ENREF_244">Wentz et
+al.,
+2015</a>)</td>
+<td align="left">Monthly, 0.25°</td>
+</tr>
+</tbody>
+</table></div>
+<p>All predictors represent gridded Level 4 reanalysis or satellite fields,
+interpolated onto a monthly 0.25° grid for the period 2003–2017. These
+datasets provide consistent spatial coverage of the open Southern Ocean
+while capturing large-scale physical variability relevant to
+phytoplankton growth.</p>
+</div>
+<div id="data-pre-processing" class="section level3" number="4.3.2">
+<h3>
+<span class="header-section-number">4.3.2</span> Data Pre-processing<a class="anchor" aria-label="anchor" href="#data-pre-processing"><i class="fas fa-link"></i></a>
+</h3>
+<p>All datasets were temporally and spatially averaged to a common monthly
+frequency on a 1/4° grid. The analysis was restricted to Case 1 waters
+by excluding regions with bathymetry shallower than 200 meters and
+focused on high southern latitudes between 30°S and 85°S. Despite
+initial preprocessing, missing values (NaNs) persisted in the datasets,
+particularly in Chl-a and PAR due to persistent cloud cover in near
+Antarctic coastal regions. NaNs in Chl-a outputs were retained, as the
+model can handle missing target values during training. However, since
+U-Net cannot process NaNs in input predictors, we applied a time-varying
+land–ocean mask, assigning zero values to land pixels. During training,
+these masked areas were excluded from loss computation, ensuring model
+weights were updated solely based on ocean reconstruction errors.
+Alternative strategies, such as diffusion-based interpolation to smooth
+inputs over land (<a href="#id__ENREF_191">Roussillon et al., 2023</a>), were
+considered but deemed unnecessary here due to their high computational
+cost and minimal impact on ocean-focused reconstructions.</p>
+<p>Given the log-normal distribution of Chl-a, we applied a natural
+logarithmic transformation to Chl-a prior to modelling. Reconstructions
+were back-transformed for comparison with satellite observations. As
+standard in deep learning, all input predictors and log-transformed
+Chl-a values were normalised by subtracting their mean and dividing by
+their standard deviation, promoting stable and efficient training.</p>
+</div>
+<div id="neural-network-scheme" class="section level3" number="4.3.3">
+<h3>
+<span class="header-section-number">4.3.3</span> Neural Network Scheme<a class="anchor" aria-label="anchor" href="#neural-network-scheme"><i class="fas fa-link"></i></a>
+</h3>
+<div id="u-net" class="section level4" number="4.3.3.1">
+<h4>
+<span class="header-section-number">4.3.3.1</span> U-Net<a class="anchor" aria-label="anchor" href="#u-net"><i class="fas fa-link"></i></a>
+</h4>
+<p>U-Net has been shown to outperform standard fully convolutional networks
+in image segmentation tasks (<a href="#id__ENREF_190">Ronneberger et al., 2015</a>).
+It employs a symmetric encoder-decoder structure. The encoder extracts
+image features through a series of convolutional and max-pooling layers,
+enabling the model to capture contextual information from a large
+receptive field via sequential down-sampling. The decoder then
+up-samples these feature maps using transposed convolutional layers.
+Skip connections between corresponding encoder and decoder layers fuse
+high-level features from the encoder with up-sampled outputs at the same
+scale, aiding the decoder in recovering fine-grained details for
+pixel-wise reconstruction.</p>
+<p>In this study, we adapted a U-Net as the core deep learning framework,
+where each monthly input was configured with multiple channels
+corresponding to the physical predictors (e.g., SST, SLA, wind speed,
+PAR, and MLD; see <a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref217988237">Table 4.1</a>), treating the gridded
+data as image-like inputs. The output is a single-channel map of
+reconstructed log(Chl-a). This adaptation leverages U-Net's skip
+connections to preserve fine-scale spatial features, such as regional
+gradients in the Southern Ocean's heterogeneous environment,
+outperforming standard CNNs in capturing multiscale patterns from
+oceanographic data.</p>
+<p>The architecture consisted of three down-sampling levels in the encoder
+and three up-sampling levels in the decoder. Each convolutional block in
+the encoder employed two 3×3 convolutional layers with reflective
+padding, batch normalisation, and <em>ReLU</em> activation functions, followed
+by a 2×2 max-pooling layer for spatial down-sampling. A dropout layer
+with a rate of 0.5 was applied after the first convolution in each block
+to reduce overfitting. The number of filters doubled at each encoder
+level, starting from 64 and increasing to 128, 256, and ultimately
+reaching 512 filters at the final encoder stage. In the decoder,
+bilinear upsampling was used to increase spatial resolution, followed by
+concatenation with corresponding encoder features via skip connections,
+and two 3×3 convolutional layers with <em>ReLU</em> activations, batch
+normalization, and dropout. The final output layer employed a 1×1
+convolution to generate the reconstructed Chl-a map, utilising a linear
+activation function to preserve the continuous nature of the output.</p>
+<p>While the model operates in the spatial domain, temporal variability is
+implicitly captured through the sequential monthly training data,
+enabling the network to generalise across seasons and years. This U-Net
+application represents one of the first deep-learning reconstructions of
+phytoplankton dynamics focused exclusively on the Southern Ocean, where
+physical complexity and data sparsity present unique challenges.</p>
+</div>
+</div>
+<div id="permutation-based-explainability-of-the-neural-network" class="section level3" number="4.3.4">
+<h3>
+<span class="header-section-number">4.3.4</span> Permutation-based Explainability of the neural network<a class="anchor" aria-label="anchor" href="#permutation-based-explainability-of-the-neural-network"><i class="fas fa-link"></i></a>
+</h3>
+<p>To evaluate the relative contribution of each predictors to Chl-a
+reconstructions, we implemented a model-agnostic explainability method
+based on Permutation Feature Importance (PFI) (<a href="#id__ENREF_34">Breiman,
+2001</a>; <a href="#id__ENREF_69">Fisher et al., 2019</a>). This technique
+assesses model sensitivity by randomly shuffling each input variable
+independently in the test dataset (while keeping others unchanged) and
+measuring the degradation in predictive performance. A significant drop
+in performance indicates that the variable is of high importance.</p>
+<p>For each predictor, we generated modified inputs and used the trained
+U-Net to predict Chl-a. We compared these to reference (non-shuffled)
+reconstructions using scalar metrics (R², RMSE, MAE, regression slope)
+and spatial metrics (pixel-wise normalised RMSE and correlation maps).
+Results were visualised via bar charts that summarised percentage
+contributions to error metrics and spatial maps that highlighted
+sensitive regions (e.g., shuffling SST might degrade performance most in
+bloom-prone coastal areas). This PFI approach is particularly suitable
+for complex models, such as U-Net, where internal parameters offer
+limited interpretability, providing insights into driver influences
+without assuming linearity. However, PFI has limitations in this
+context: it assumes feature independence and may overestimate the
+importance of correlated variables (e.g., SST and MLD); it is post-hoc
+and does not provide causal explanations; and results can vary with
+random shuffles, although we mitigated this by averaging over 10
+permutations.</p>
+</div>
+<div id="learning-settings" class="section level3" number="4.3.5">
+<h3>
+<span class="header-section-number">4.3.5</span> Learning settings<a class="anchor" aria-label="anchor" href="#learning-settings"><i class="fas fa-link"></i></a>
+</h3>
+<p>The dataset was split into non-overlapping periods for training and
+testing: 2003–2010 for training and 2011–2017 for testing. The testing
+period was capped at 2017 due to potential shifts in sensor behaviour
+and data inconsistencies post-2017 (<a href="#id__ENREF_169">E. Pauthenet et al.,
+2024</a>), as well as to align with stable sensor counts in
+the GlobColour multi-sensor dataset (<a href="#id__ENREF_49">CMEMS, 2023a</a>; <a href="#id__ENREF_90">Gregg
+et al., 2017</a>), avoiding artifacts from sensor transitions.
+This choice improves consistency within the training and testing
+framework, but it also means that independent observational validation
+is not available for applying the trained model beyond 2017, including
+periods of rapid post-2016 sea-ice and biogeochemical change. This
+limitation is revisited in the Discussion and Conclusion.</p>
+<p>The model was trained using the Mean Absolute Error (MAE, i.e. L1) loss
+function, which penalises errors linearly and is robust to outliers
+common in Chl-a data (e.g., during blooms). Optimisation employed the
+Adam algorithm (<a href="#id__ENREF_120">Kingma &amp; Ba, 2014</a>), which is known for
+its efficiency in training deep neural networks by adaptively adjusting
+learning rates based on first and second moments of the gradients.
+Training was conducted over 300 epochs with a fixed learning rate of
+0.001, which provided a balance between convergence speed and stability.
+A dropout rate of 0.5 was applied during training to mitigate
+overfitting by randomly deactivating half of the neurons in each
+iteration, thereby improving the model's generalization performance.
+Hyperparameters, including learning rate, number of epochs, dropout
+rate, batch size, and network depth, were systematically tuned through
+sensitivity analyses, with the final configuration selected to minimize
+validation error while maintaining model robustness (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref217988403">Table
+4.2</a>).</p>
+<p>To assess robustness to stochastic optimisation and random weight
+initialisation, model training was repeated ten times using the same
+architecture and hyperparameter settings. Summary statistics across the
+ten runs were used where possible, and individual-run results are
+interpreted as representative diagnostics rather than definitive
+measures of model skill.</p>
+<p><span id="id__Ref217988403" class="anchor"></span>Table 4.2<strong>.</strong> Final hyperparameter
+configuration used for U-Net model training and reconstruction of Chl-a.
+The listed parameters include the learning rate, number of epochs,
+dropout rate, batch size, and validation split. These values were
+determined through targeted sensitivity tests focusing on the loss
+function, batch size, and training duration (epochs), while other
+parameters were fixed to ensure stability and reproducibility. The
+chosen setup provided a balance between computational efficiency and
+model accuracy, enabling consistent convergence across repeated training
+runs and forming the basis for subsequent reconstructions and future
+scenario projections.</p>
+<div class="inline-table"><table style="width:97%;" class="table table-sm">
+<colgroup>
+<col width="22%">
+<col width="14%">
+<col width="22%">
+<col width="37%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Hyperparameter</th>
+<th align="left">Tested
+Values</th>
+<th align="left">Final
+Configuration</th>
+<th align="left">Rationale</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Loss function</td>
+<td align="left">MAE, MSE</td>
+<td align="left">MAE</td>
+<td align="left">Outperformed MSE on skewed
+Chl-a distribution</td>
+</tr>
+<tr class="even">
+<td align="left">Batch size</td>
+<td align="left">4, 8</td>
+<td align="left">8</td>
+<td align="left">Balanced computational
+efficiency and stability</td>
+</tr>
+<tr class="odd">
+<td align="left">Epochs</td>
+<td align="left">300, 500</td>
+<td align="left">300</td>
+<td align="left">Ensured convergence without
+overfitting</td>
+</tr>
+<tr class="even">
+<td align="left">Learning rate</td>
+<td align="left">– (fixed)</td>
+<td align="left">0.001</td>
+<td align="left">Standard choice for stable
+training</td>
+</tr>
+<tr class="odd">
+<td align="left">Dropout rate</td>
+<td align="left">– (fixed)</td>
+<td align="left">0.5</td>
+<td align="left">Prevented overfitting</td>
+</tr>
+<tr class="even">
+<td align="left">Optimizer</td>
+<td align="left">– (fixed)</td>
+<td align="left">Adam</td>
+<td align="left">Efficient adaptive
+optimizer</td>
+</tr>
+<tr class="odd">
+<td align="left">Validation split</td>
+<td align="left">– (fixed)</td>
+<td align="left">0.2</td>
+<td align="left">20% of data reserved for
+validation</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div id="evaluation-framework" class="section level3" number="4.3.6">
+<h3>
+<span class="header-section-number">4.3.6</span> Evaluation Framework<a class="anchor" aria-label="anchor" href="#evaluation-framework"><i class="fas fa-link"></i></a>
+</h3>
+<p>To assess the performance of the U-Net model in reconstructing Chl-a, we
+employed four quantitative metrics: the root-mean-square error (RMSE),
+mean absolute error (MAE), the coefficient of determination (R²), and
+the slope of the linear regression. These metrics were calculated by
+comparing the reconstructed log-transformed Chl-a time series against
+GlobColour satellite observations.</p>
+<p>The <em>RMSE</em> was computed as:</p>
+<p><span class="math inline">\(RMSE = \sqrt{\frac{\sum\left( \log\left( Chl \right.\  \right) - \log{({Chl}_{Globcolour})}^{2}}{N}}\)</span></p>
+<p>The <em>MAE</em> was calculated as:</p>
+<p><span class="math display">\[\ \ \ \ \ \ \ MAE = = \frac{1}{N}\sum_{i = 1}^{N}\left| (logChl) - \left( \log{Chl}_{Globcolour} \right) \right|\]</span></p>
+<p>The coefficient of determination <em>R<sup>2</sup></em> was calculated as:</p>
+<p><span class="math inline">\({\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ R}^{2} = (\frac{\sum\left( \log\left( Chl \right.\  \right) - {\overline{\log{Chl}}))\ \ (log}{\left( {Chl}_{Globcolour} \right) - \overline{\log\left( C{hl}_{Globcolour} \right)})}}{N*\sigma_{\log{Chl}}*\sigma_{log({Chl}_{Globcolour})}})^{2}\)</span></p>
+<p>where 𝑁 is the number of samples, 𝜎 denotes the standard deviation, and
+the overbar indicates the temporal mean over the considered period.</p>
+<p>To assess spatial variability, maps of correlation and normalised RMSE
+(<em>NRMSE</em>) were also generated:</p>
+<p><span class="math inline">\(NRMSE = \frac{\sqrt{\sum(Chl - {{Chl}_{Globcolour})}^{2}}}{\sqrt{\sum({{Chl}_{Globcolour})}^{2}}}\)</span></p>
+</div>
+</div>
+<div id="results-1" class="section level2" number="4.4">
+<h2>
+<span class="header-section-number">4.4</span> Results<a class="anchor" aria-label="anchor" href="#results-1"><i class="fas fa-link"></i></a>
+</h2>
+<div id="evaluation-of-loss-functions-mae-versus-mse" class="section level3" number="4.4.1">
+<h3>
+<span class="header-section-number">4.4.1</span> Evaluation of Loss Functions: MAE versus MSE<a class="anchor" aria-label="anchor" href="#evaluation-of-loss-functions-mae-versus-mse"><i class="fas fa-link"></i></a>
+</h3>
+<p>To determine the most suitable loss function for reconstructing Chl-a
+variability in the Southern Ocean, two U-Net models were trained using
+Mean Absolute Error (MAE) and Mean Squared Error (MSE) objectives under
+identical configurations (300 epochs, learning rate = 0.001, dropout =
+0.5, batch size = 8). Both models converged steadily, but their
+validation behaviour and predictive accuracy differed substantially.</p>
+<p>During the test period (2011–2017), the MAE-based model achieved a
+higher overall performance, with R² = 0.73, RMSE = 0.35, MAE = 0.24, and
+regression slope = 0.76, compared to R² = 0.69, RMSE = 0.35, MAE = 0.24,
+and slope = 0.68 for the MSE-based model. Although both loss functions
+produced comparable absolute errors, the MAE-trained network better
+reproduced the amplitude and temporal phase of observed Chl-a
+variability, resulting in improved correspondence with satellite
+observations across both bloom and non-bloom periods.</p>
+<p>Training–validation diagnostics further revealed that the MAE model
+exhibited markedly greater stability and generalisation capacity. The
+MAE model showed a mean training–validation gap of 0.023, with an
+integrated divergence of 6.66 over 300 epochs, compared to 0.062 and
+16.53 for the MSE model. This approximately 2.5-fold reduction in
+cumulative divergence indicates that MAE training is less prone to
+overfitting. Correspondingly, validation loss trajectories were smoother
+and displayed smaller epoch-to-epoch fluctuations (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074213">Figure
+4.1</a>a–b), whereas MSE showed larger oscillations and a
+broader gap between training and validation curves.</p>
+<p>These results reflect the statistical nature of Chl-a data, which
+exhibit a log-normal, heavy-tailed distribution due to episodic bloom
+events. The quadratic penalty of MSE overemphasises rare, high-magnitude
+residuals, causing instability and overfitting in bloom-prone regions.
+In contrast, MAE penalises errors linearly, providing a more balanced
+optimisation that captures both baseline and extreme Chl-a variability
+without being dominated by outliers.</p>
+<p>Based on these results, the MAE loss function was adopted for all subsequent analyses. Its robustness to heavy-tailed error distributions and episodic bloom anomalies makes it
+particularly suitable for reconstructing Southern Ocean Chl-a, where
+environmental variability is both extreme and spatially heterogeneous.</p>
+<div class="inline-figure"><img src="figures/image23.png" style="width:6.26806in;height:2.42083in"></div>
+<p><span id="id__Ref218074213" class="anchor"></span>Figure 4.1. Training and validation loss
+curves for U-Net models using two different loss functions: <strong>(a)</strong> Mean
+Absolute Error (MAE) and <strong>(b)</strong> Mean Squared Error (MSE). Both models
+were trained for 300 epochs. The blue line represents training loss, and
+the orange line represents validation loss. MAE shows smoother
+convergence and a smaller gap between training and validation losses
+compared to MSE, indicating better generalisation and reduced
+overfitting.</p>
+</div>
+<div id="statistical-performances" class="section level3" number="4.4.2">
+<h3>
+<span class="header-section-number">4.4.2</span> Statistical Performances<a class="anchor" aria-label="anchor" href="#statistical-performances"><i class="fas fa-link"></i></a>
+</h3>
+<p>Building on the MAE-optimised U-Net model described in the earlier
+section, statistical performance was evaluated using scatter plots and
+spatial maps that compare reconstructed log-transformed Chl-a against
+GlobColour satellite observations across the Southern Ocean
+(30°S–85°S). Analyses were conducted for three regional
+sectors—Pacific, Atlantic, and Indian—and for the full
+reconstruction period (2003–2017), as well as the training (2003–2010)
+and the independent testing (2011–2017) phases, to assess spatial
+consistency and temporal generalisation.</p>
+<p><a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074276">Figure 4.2</a> shows clear sectoral differences in
+reconstruction skill. The Pacific sector exhibits the highest
+statistical agreement, with training metrics of <strong>(</strong><em>R²</em> = 0.89, <em>RMSE</em>
+= 0.11, slope = 0.83<strong>)</strong> and <strong>,</strong> testing metrices of <strong>(</strong><em>R² = 0.77,
+RMSE = 0.15, slope = 0.78</em><strong>)</strong>. , These results indicate that the model
+reproduces Chl-a variability more consistently in the Pacific sector
+than in the Atlantic and Indian sectors, although the sectoral framework
+may mask important variability across Southern Ocean frontal regimes.</p>
+<div class="inline-figure"><img src="figures/image24.png" style="width:6.26806in;height:2.07708in"></div>
+<p><span id="id__Ref218074276" class="anchor"></span>Figure 4.2. Sector-specific scatter plots
+comparing U-Net reconstructed Chl-a against GlobColour satellite
+observations across the Southern Ocean during full reconstruction period
+(2003–2017). Panels show results for the Pacific (150°E–60°W),
+Atlantic (60°W–30°E), and Indian (30°E–150°E) sectors. Each plot
+displays log-transformed Chl-a values, with colour density indicating
+data frequency (log10(N)). Black lines represent linear regression fits,
+and red dashed lines denote the 1:1 reference. Reported metrics include
+coefficient of determination (R²), root mean square error (RMSE), and
+regression slope, highlighting stronger agreement in the Pacific sector
+and greater deviations in Atlantic and Indian sectors.</p>
+<p>By contrast, the Atlantic sector exhibits a larger decrease <strong>(</strong><em>R²</em>
+from 0.80 to 0.53, RMSE from 0.13 to 0.20, and slope from 0.73 to 0.58),
+while the Indian sector shows a similar degradation (R² from 0.79 to
+0.57, RMSE from 0.09 to 0.14, and slope from 0.73 to 0.57) (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074320">Figure
+4.3</a>). Paired t-tests confirm statistically significant
+reductions in both R² and slope across sectors (<em>p</em> &lt; 0.05). The
+regression slopes below unity also indicate that the reconstruction
+underestimates part of the observed dynamic range, particularly the
+highest Chl-a values, which should be considered when using the
+reconstructed fields for downstream interpretation. Across all ten
+independent U-Net runs, testing-period performance was consistent, with
+mean R² = 0.695 (range: 0.677–0.719), RMSE = 0.359 (0.343–0.369), MAE
+= 0.247 (0.236–0.253), and regression slope = 0.725 (0.680–0.782)
+(Supplementary Table S1). This confirms that the reconstruction skill
+reported for the representative simulation is broadly consistent with
+the full ensemble rather than being dependent on a single stochastic
+training outcome.</p>
+<p>Spatial maps of normalized RMSE (NRMSE) and correlation (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074403">Figure
+4.4</a>) between satellite Chl-a and reconstructed Chl-a
+complement these findings and illustrate domain-wide performance
+patterns. NRMSE maps show elevated errors near the Antarctic continent,
+mostly in coastal and sea-ice-influenced regions during testing, while
+training values remain lower. Correlation maps display similar
+gradients, with the highest correlations (r &gt; 0.7) across open-ocean
+zones between the Subantarctic and Polar Fronts, and weaker
+relationships (r &lt; 0.5) near Antarctic margins. These results identify
+where model skill is strongest and weakest without assigning mechanisms
+in the Results section. The implications of reduced skill in
+high-latitude and coastal regions are considered in the Discussion.</p>
+<div class="inline-figure"><img src="figures/image25.png" style="width:6.26806in;height:3.52986in"></div>
+<p><span id="id__Ref218074320" class="anchor"></span>Figure 4.3<strong>.</strong> Sector-specific scatter
+plots comparing U-Net reconstructed chlorophyll-a (Chl-a) against CMEMS
+GlobColour satellite observations across the Southern Ocean. <strong>Top
+row:</strong> Training period (2003–2010) for Pacific (150°E–60°W), Atlantic
+(60°W–30°E), and Indian (30°E–150°E) sectors. <strong>Bottom row:</strong> Testing
+period (2011–2017) for the same
+sectors.</p>
+<div class="inline-figure"><img src="figures/image26.png" style="width:6.64931in;height:3.91181in"></div>
+<p><span id="id__Ref218074403" class="anchor"></span>Figure 4.4<strong>.</strong> Spatial evaluation of U-Net
+model performance during the training (2003-2010), testing (2011–2017)
+and full period (203-2017) across the Southern Ocean. Top panel:
+Normalised Root Mean Square Error (NRMSE, %) between reconstructed and
+satellite-observed Chl-a, with higher values indicating larger
+reconstruction errors. Bottom panel: Pixel-wise correlation between
+reconstructed and satellite-observed Chl-a. Colour scales denote metric
+ranges for each map.</p>
+</div>
+<div id="spatial-and-temporal-variations-in-chl-a" class="section level3" number="4.4.3">
+<h3>
+<span class="header-section-number">4.4.3</span> Spatial and temporal variations in Chl-a<a class="anchor" aria-label="anchor" href="#spatial-and-temporal-variations-in-chl-a"><i class="fas fa-link"></i></a>
+</h3>
+<p>The MAE-optimised U-Net reconstruction reproduces the key spatial and
+temporal patterns of Chl-a variability across the Southern Ocean
+(30°S–85°S) during 2003–2017 (Figures 5–6). Mean spatial
+distributions (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074451">Figure 4.5</a>a–b) show that the model
+captures the large-scale gradients and major high-biomass zones evident
+in GlobColour satellite observations. Elevated Chl-a concentrations are
+well represented in the Pacific sector, around the Kerguelen Plateau,
+and along frontal regions associated with the Subantarctic and Polar
+Fronts. The spatial difference map (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074451">Figure 4.5</a>c;
+Reconstructed – Satellite) reveals generally strong agreement across
+open-ocean domains, indicated by near-neutral (white) differences.
+Systematic underestimations (blue tones) occur primarily in coastal and
+sea-ice-influenced regions of the Ross and Weddell Seas, while localised
+overestimations (red patches) appear in portions of the Amundsen Sea and
+near the Antarctic Peninsula.</p>
+<p><img src="figures/image27.png" style="width:6.26806in;height:2.47222in"><span id="id__Ref218074451" class="anchor"></span></p>
+<p>Figure 4.5<strong>.</strong> Spatial comparison of chlorophyll-a (Chl-a) patterns
+across the Southern Ocean for the reconstruction period 2003–2017.
+<strong>(a)</strong> Satellite-derived mean Chl-a from CMEMS GlobColour observations,
+<strong>(b)</strong> U-Net reconstructed mean Chl-a, and <strong>(c)</strong> difference map
+(Reconstructed – Satellite). Warmer colors indicate higher Chl-a
+concentrations, with prominent bloom regions around the Subantarctic and
+Polar Fronts. The difference map highlights areas of underestimation
+(blue) near Antarctic coastal zones and overestimation (red) in
+scattered open-ocean regions.</p>
+<p>Temporal analyses further confirm that the model reproduces seasonal and
+interannual variability of surface Chl-a (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074553">Figure 4.6</a>).
+Median time-series comparisons between reconstructed (red) and
+satellite-derived (black) Chl-a reveal strong coherence throughout the
+2003–2010 training period and sustained alignment into the independent
+2011–2017 testing phase. The model captures the timing of the seasonal
+cycle, including the austral summer bloom peak and winter minima.
+However, reconstructed values tend to underestimate the magnitude of
+bloom maxima during the testing years, indicating that the model reproduces phenology more reliably than the full observed amplitude.</p>
+<p><img src="figures/image28.png" style="width:6.26806in;height:2.24722in"><span id="id__Ref218074553" class="anchor"></span></p>
+<p>Figure 4.6<strong>.</strong> Temporal comparison of U-Net reconstructed chlorophyll-a
+(Chl-a) and CMEMS GlobColour satellite observations across the Southern
+Ocean from 2003 to 2017.The black line represents the satellite-derived
+median Chl-a, while the thin orange lines show the ten model runs and
+their average (thick red line), which indicates the U-Net median
+prediction. The shaded grey area marks the training period (2003–2010),
+and the remaining years correspond to the testing period (2011–2017).
+The model captures seasonal cycles and interannual variability but
+underestimates bloom peaks, particularly during the testing phase,
+highlighting challenges in reproducing extreme events.</p>
+<p>To complement the Southern Ocean-wide analysis, reconstructed and
+satellite-derived Chl-a time series were compared within major frontal
+zones of the Southern Ocean (Supplementary Figure S9). The U-Net
+reproduces the seasonal cycle and interannual variability across all
+regions, with correlations ranging from approximately 0.81 to 0.92. The
+highest agreement is observed between the Polar Front and Southern ACC
+Front (r ≈ 0.92), while slightly lower skill occurs in coastal Antarctic
+waters (r ≈ 0.81), where variability is larger and reconstruction errors
+are more pronounced. Across all frontal zones, the reconstruction
+captures the timing of bloom development and decline, demonstrating that
+the framework reproduces phytoplankton variability across contrasting
+Southern Ocean regimes.</p>
+</div>
+<div id="predictors-relative-importance-in-chl-a-reconstructions" class="section level3" number="4.4.4">
+<h3>
+<span class="header-section-number">4.4.4</span> Predictors’ relative importance in Chl-a reconstructions<a class="anchor" aria-label="anchor" href="#predictors-relative-importance-in-chl-a-reconstructions"><i class="fas fa-link"></i></a>
+</h3>
+<p>To better understand the physical–biological relationships learned by
+the U-Net, we performed a feature importance analysis to evaluate the
+relative contribution of each environmental driver to Chl-a
+reconstruction. The results show that SST is the dominant predictor,
+contributing nearly 40.43% ± 9.63% to the variance across all evaluation
+metrics (R², RMSE, MAE, and regression slope). This consistent dominance
+of SST indicates its central role in shaping phytoplankton dynamics in
+the Southern Ocean. The finding in <a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074670">Figure 4.7</a> is in
+agreement with previous studies, such as (<a href="#id__ENREF_87">Golder &amp; Antoine,
+2025</a>), who also identified SST as the primary driver of
+chlorophyll-a variability. SLA ranks second (22.86% ± 3.29%), reflecting
+the influence of upper-ocean stratification and pycnocline depth on
+nutrient availability. PAR follows with 20.26% ± 3.68%, indicating its
+importance in controlling photosynthetic activity, particularly during
+seasonal bloom periods. MLD contributes 8.81% ± 5.12%, likely due to its
+role in modulating light exposure and nutrient entrainment; however, its
+influence may be dampened by the coarse temporal resolution. Wind speed
+(WS) contributes the least, at 7.64% ± 4.36%, suggesting a more indirect
+role through surface mixing and Ekman transport.</p>
+<p>Spatially resolved PFI maps (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074680">Figure 4.8</a>) reveal
+heterogeneous patterns of predictor dominance across the Southern Ocean.
+SST exerts the greatest influence over 47.8 % of the total area,
+particularly within the Antarctic Circumpolar Current (ACC) and
+Subantarctic Frontal regions, with notable dominance in the Atlantic
+sector where strong temperature gradients enhance vertical
+stratification and nutrient exchange. SLA dominates approximately 22.9 %
+of the domain, primarily in mesoscale eddy-active regions of the Pacific
+sector, consistent with its role in vertical nutrient fluxes. Wind speed
+shows moderate dominance (16.8 %) across the 40°–55°S latitudinal band,
+particularly in the Indian and Pacific sectors, where enhanced surface
+stress supports turbulent mixing and modulates bloom development near
+the sea-ice edge. In contrast, mixed layer depth (9.6 %) displays
+dominance in more stratified mid-latitude waters, while PAR, though
+dominant across only 2.7 % of pixels, clusters in highly productive
+coastal and marginal-ice zones. These localized PAR-driven hotspots
+suggest strong light control where sea-ice retreat and seasonal
+irradiance pulses promote short-lived phytoplankton blooms.</p>
+<div class="inline-figure"><img src="figures/image29.png" style="width:5.69097in;height:4.25in"></div>
+<p><span id="id__Ref218074670" class="anchor"></span>Figure 4.7<strong>.</strong> Relative contribution of
+environmental predictors to Chl-a reconstruction, averaged across ten
+independent U-Net model runs. Bars represent the mean importance (%) of
+each variable—sea surface temperature (SST), sea level anomaly (SLA),
+photosynthetically available radiation (PAR), mixed layer depth (MLD),
+and wind speed (WS)—with error bars indicating inter-run variability.
+SST consistently emerged as the dominant predictor (~40%), followed by
+SLA (~25%) and PAR (~20%), while MLD and WS contributed more modestly
+(~10%), reflecting their secondary roles in shaping phytoplankton
+dynamics in the Southern
+Ocean.</p>
+<div class="inline-figure"><img src="figures/image30.png" style="width:4.88801in;height:5.44039in" alt="A map of the earth "></div>
+<p><span id="id__Ref218074680" class="anchor"></span>Figure 4.8<strong>.</strong> Spatial distribution of
+averaged feature importance for chlorophyll-a (Chl-a) reconstruction
+across the Southern Ocean, based on permutation feature importance
+analysis from 10 model runs. Colours represent the dominant predictor in
+each grid cell: SST (green), SLA (blue), wind speed (yellow), MLD
+(orange), and PAR (red). SST emerges as the primary driver across most
+open-ocean regions, while SLA and PAR show localized influence near
+frontal zones and coastal areas, highlighting regional variability in
+physical–biological coupling.</p>
+</div>
+</div>
+<div id="discussion-1" class="section level2" number="4.5">
+<h2>
+<span class="header-section-number">4.5</span> Discussion<a class="anchor" aria-label="anchor" href="#discussion-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>To the best of our knowledge, this is the first study to apply a U-Net
+deep learning framework for reconstructing satellite-derived surface
+Chl-a in the Antarctic and Southern Ocean, addressing the unique
+challenges posed by sea-ice, strong seasonality, and limited winter
+light by integrating satellite and reanalysis data.</p>
+<p>The comparative analysis between MAE and MSE loss functions highlights
+the importance of loss formulation in learning from ocean colour data
+characterised by strong nonlinearity and skewed error distributions
+(<a href="#id__ENREF_172">Pietropolli, 2024</a>). Chl-a in the Southern Ocean exhibits
+a pronounced log-normal distribution with episodic, high-amplitude
+blooms (<a href="#id__ENREF_18">Behrenfeld, 2010</a>; <a href="#id__ENREF_132">Llido et al.,
+2005</a>; <a href="#id__ENREF_151">Montie, 2020</a>). Such distributions
+challenge conventional optimisation schemes, such as MSE, which amplify
+large residuals quadratically (<a href="#id__ENREF_83">Ghosh et al., 2017</a>).
+Consequently, models trained with MSE tend to overfit extreme bloom
+events and underperform in low-to-moderate Chl-a regimes (<a href="#id__ENREF_191">Roussillon et
+al., 2023</a>; <a href="#id__ENREF_251">Zhang et al., 2025</a>).</p>
+<p>In contrast, MAE applies a linear penalty to deviations, making it
+inherently more robust to heavy-tailed or heteroscedastic error
+structures (<a href="#id__ENREF_1">Alake, 2024</a>; <a href="#id__ENREF_252">Zhang &amp; Sabuncu,
+2018</a>). This robustness explains the smoother convergence,
+smaller train–validation gaps, and higher generalisation performance
+observed in this study. The improved regression slope (0.76 versus 0.68)
+and explained variance (R² = 0.73 vs. 0.69) suggest that MAE helps the
+network track both the amplitude and phase of Chl-a variability more
+effectively, thereby avoiding bias toward outlier-driven adjustments.
+From an oceanographic perspective, the Southern Ocean’s pronounced
+seasonality, intermittent bloom dynamics, and spatial heterogeneity
+(influenced by stratification, light availability, sea ice, and mixing)
+(<a href="#id__ENREF_5">Ardyna et al., 2017</a>) create a regime where loss functions
+prioritising stability over extreme sensitivity are advantageous
+(<a href="#id__ENREF_231">Terven et al., 2025</a>).</p>
+<p>The scatter plots (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074276">Figure 4.2</a>-<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074320">Figure
+4.3</a>) reveal clear regional contrasts in the U-Net’s
+statistical performance. The Pacific sector exhibits the strongest
+predictive skill, characterised by higher correlations and regression
+slopes closer to unity. This superior performance likely stems from the
+strong and predictable physical–biogeochemical coupling driven by
+basin-scale climate oscillations such as the El Niño–Southern
+Oscillation (ENSO) and the Pacific Decadal Oscillation (PDO), which
+regulate SST, SLA, and mixed-layer variability in coherent patterns
+(<a href="#id__ENREF_201">Schollaert Uz. et al., 2017</a>). These well-structured
+relationships allow the network to generalise effectively across bloom
+and non-bloom regimes. In contrast, the Atlantic and Indian sectors
+display weaker correlations and greater scatter, reflecting the
+influence of heterogeneous processes such as intermittent upwelling,
+subsurface nutrient injections, and coastal variability (<a href="#id__ENREF_183">Racault et
+al., 2012</a>; <a href="#id__ENREF_222">Szeto et al., 2011</a>). Satellite
+uncertainties due to atmospheric interference and variable optical
+properties further reduce predictive consistency in these regions.
+Biological factors also contribute to this spread, as Chl-a variability
+may reflect photoacclimation or shifts in pigment composition rather
+than biomass changes (<a href="#id__ENREF_22">Behrenfeld et al., 2016</a>; <a href="#id__ENREF_127">Laws &amp;
+Bannister, 1980</a>). These factors collectively explain the
+statistically significant decline in R² and slope across non-Pacific
+sectors (<a href="#id__ENREF_139">Martinez, Gorgues, et al., 2020</a>).</p>
+<p>Spatial patterns of normalised RMSE (NRMSE) and correlation (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074403">Figure
+4.4</a>) further highlight regional asymmetries in model
+performance. Regions with higher correlation and lower NRMSE, especially
+between the Subantarctic and Polar Fronts, correspond to dynamically
+stable areas where Chl-a variability is strongly constrained by
+predictable physical drivers (<a href="#id__ENREF_191">Roussillon et al., 2023</a>).
+In contrast, elevated errors near the Antarctic shelf and marginal ice
+zones indicate that the model struggles to capture episodic processes
+such as melt-induced stratification, iron-limited bloom dynamics, and
+transient mixing events (<a href="#id__ENREF_5">Ardyna et al., 2017</a>; <a href="#id__ENREF_194">Ryan-Keogh
+et al., 2023</a>).</p>
+<p>The absence of explicit ecological predictors, such as grazing pressure
+or nutrient co-limitation (<a href="#id__ENREF_152">Moore et al., 2013</a>), further
+limits model performance in these biologically complex regions.
+Moreover, unmodeled drivers like atmospheric iron deposition (<a href="#id__ENREF_43">Cassar et
+al., 2007</a>; <a href="#id__ENREF_124">Lancelot et al., 2009</a>) and
+unresolved mesoscale variability likely amplifies local discrepancies.
+Collectively, these spatial diagnostics emphasise that model accuracy
+depends strongly on regional forcing regimes: it excels in dynamically
+stable frontal zones but weakens in ice-affected, nutrient-limited, and
+optically complex environments.</p>
+<p>The U-Net model’s reconstruction of spatial and temporal Chl-a
+variability in the Southern Ocean from 2003–2017 effectively captures
+dominant large-scale patterns while highlighting biases in polar and
+coastal domains. Mean spatial maps (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074451">Figure 4.5</a>a–b)
+accurately depict elevated Chl-a in the Pacific sector, Kerguelen
+Plateau, and frontal zones, reflecting enhanced upwelling and
+nutrient-driven blooms typical of these regions. However, difference
+maps (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074451">Figure 4.5</a>c) show systematic underestimations in
+coastal areas like the Ross and Weddell Seas, where sea-ice melt and
+light limitation influence phytoplankton dynamics, often leading to data
+gaps from cloud cover (<a href="#id__ENREF_110">Horvat et al., 2022</a>; <a href="#id__ENREF_140">Mcclish &amp;
+Bushinsky, 2023</a>; <a href="#id__ENREF_243">VonBerg et al., 2020</a>).
+Localised overestimations in the Amundsen Sea and Antarctic Peninsula
+may arise from the model's sensitivity to unresolved episodic events,
+consistent with reconstruction biases in polar regions where atmospheric
+interference complicates satellite-derived inputs (<a href="#id__ENREF_17">Behera et al.,
+2020</a>; <a href="#id__ENREF_65">Ferreira et al., 2020</a>; <a href="#id__ENREF_118">Kim et al.,
+2018</a>).</p>
+<p>Temporally, the U-Net effectively reproduces seasonal cycles and
+interannual trends in Chl-a variability (<a href="deep-learning-based-reconstruction-of-southern-ocean-phytoplankton.html#id__Ref218074553">Figure 4.6</a>),
+with the median time series showing the closest agreement to satellite
+observations. This robustness reflects the median’s reduced sensitivity
+to the log-normal outliers typical of bloom events—a behaviour
+consistent with previous studies reporting improved median-based fits
+over mean estimates in ocean colour analyses (<a href="#id__ENREF_170">Etienne Pauthenet et al.,
+2024</a>). The underestimation of bloom maxima after 2014
+likely indicates unmodeled environmental changes, such as ongoing
+surface warming, mixed-layer shoaling, or sea-ice retreat, as well as
+potential sensor inconsistencies within the GlobColour dataset (<a href="#id__ENREF_79">Garcia
+et al., 2021</a>; <a href="#id__ENREF_241">Van Oostende et al., 2023</a>).
+Such temporal degradation aligns with findings from long-term Chl-a
+reconstructions, where non-stationary ocean dynamics reduce predictive
+skill during periods unseen by the model (<a href="#id__ENREF_165">Park et al.,
+2020</a>). Overall, these results underscore the effectiveness
+of encoder–decoder architectures, such as U-Net, in capturing
+spatiotemporal variability and preserving frontal gradients. However,
+residual coastal and ice-edge biases highlight persistent challenges in
+representing data-sparse, rapidly changing polar environments.</p>
+<p>The U-Net’s feature importance analysis revealed that sea surface
+temperature (SST) dominated model performance, contributing ~40% ± 9.6%
+of the total variance. This strong influence aligns with the
+well-established role of SST as a proxy for upper-ocean stratification,
+vertical mixing, and nutrient availability (<a href="#id__ENREF_21">Behrenfeld et al.,
+2006</a>; <a href="#id__ENREF_138">Martinez, Brini, et al., 2020</a>). Its
+broad spatial dominance—covering nearly 48% of the Southern
+Ocean—further emphasises the thermal control on phytoplankton growth,
+particularly along the Antarctic Circumpolar Current (ACC) and
+Subantarctic fronts, where temperature gradients strongly modulate bloom
+initiation and intensity (<a href="#id__ENREF_87">Golder &amp; Antoine, 2025</a>). The
+relatively high importance of SLA underscores the influence of mesoscale
+and submesoscale variability on nutrient fluxes, particularly within
+eddy-active regions of the ACC (<a href="#id__ENREF_73">Ivy Frenger et al., 2018</a>;
+<a href="#id__ENREF_220">Swart et al., 2020</a>). This aligns with evidence that
+dynamic topography modulates subsurface nutrient supply and shapes
+primary productivity gradients across the ACC fronts. The lower yet
+regionally significant influence of PAR, concentrated along marginal ice
+zones, reflects the strong seasonality of light limitation and the
+biological response to sea-ice retreat (<a href="#id__ENREF_8">Arrigo et al.,
+2008</a>; <a href="#id__ENREF_213">Soppa, 2015</a>). Such localised light
+control is critical in triggering brief, intense bloom events not fully
+captured by coarser temporal predictors. Meanwhile, the weaker influence
+of MLD and wind speed suggests redundancy with SST and SLA, as vertical
+stability and mixing effects are indirectly encoded in temperature and
+height anomalies (<a href="#id__ENREF_223">Tagliabue et al., 2014</a>).</p>
+<p>Several predictor-specific limitations are also important. Wind speed
+represented as a monthly mean is a blunt metric for phytoplankton
+forcing because biologically important mixing often occurs through
+episodic high-wind events that deepen the mixed layer, entrain
+nutrients, and alter light exposure. A future analysis could include
+storminess metrics, such as the number of days per month exceeding a
+wind-stress threshold or the variance of daily wind stress. MLD is
+similarly season-dependent: deep winter mixing can increase the nutrient
+reservoir available for subsequent blooms, whereas deep summer mixing
+can suppress growth through light limitation. Combining these opposing
+seasonal roles into one monthly predictor may cause partial
+cancellation, so winter and summer MLD should be evaluated separately in
+future work. Finally, the PAR variable used here represents surface PAR,
+not underwater light availability; therefore, its regional importance
+should not be interpreted as a direct sea-ice-modulated underwater light
+signal without additional attenuation or ice-cover information.</p>
+</div>
+<div id="conclusions" class="section level2" number="4.6">
+<h2>
+<span class="header-section-number">4.6</span> Conclusions<a class="anchor" aria-label="anchor" href="#conclusions"><i class="fas fa-link"></i></a>
+</h2>
+<p>This study demonstrates the efficacy of a U-Net-based deep learning
+framework for reconstructing Chl-a fields in the Southern Ocean,
+overcoming limitations of short satellite records and regional
+heterogeneity. By integrating multiple physical predictors (SST, SLA,
+PAR, MLD, and wind speed), the model captures large-scale spatial
+patterns, seasonal cycles, and interannual variability, with superior
+statistical performance in the Pacific sector (R² = 0.77 during testing)
+compared to the Atlantic and Indian sectors. The adoption of MAE loss
+enhances stability and generalization, particularly for log-normal Chl-a
+distributions prone to bloom outliers. Permutation-based explainability
+confirms SST and SLA as the strongest statistical predictors, but these
+results should be interpreted as model sensitivity rather than direct
+mechanistic attribution because the predictors are interdependent and
+several biological controls are not represented.</p>
+<p>Despite these advances, challenges persist in high-latitude coastal
+areas, where sea-ice dynamics, cloud-induced data gaps, episodic mixing,
+iron limitation and grazing and other unmodelled biological factors
+contribute to biases. The post-2017 satellite-product caveat also means
+that there is no fully independent observational ground truth for
+validating model applications beyond the testing period, which is
+particularly important given rapid recent changes in Southern Ocean sea
+ice and associated biogeochemistry. Future extensions should include
+frontal-zone skill assessments consistent with earlier thesis chapters,
+ensemble summary statistics across all model runs, storminess metrics,
+seasonally separated MLD diagnostics, sea-ice and underwater-light
+information, in situ validation, and climate-projection applications.
+These additions would strengthen the interpretation of driver dominance
+and improve the usefulness, of reconstructed fields for understanding
+Southern Ocean ecosystem change under ongoing warming.</p>
+
+</div>
+</div>
+<script>
+var img = document.body.getElementsByTagName("img");
+var i = 0;
+while (i < img.length) {
+    img[i].setAttribute("data-action", "zoom");
+    i++;
+}
+
+// Bold "Figure X.Y:" labels in auto-generated figure captions
+var captions = document.querySelectorAll("p.caption");
+for (var j = 0; j < captions.length; j++) {
+    captions[j].innerHTML = captions[j].innerHTML.replace(
+        /^(\s*)(Figure \d+\.\d+:\s)/,
+        '$1<strong>$2</strong>'
+    );
+}
+</script><script src="https://cdn.jsdelivr.net/npm/zoom-vanilla.js/dist/zoom-vanilla.min.js"></script><link href="https://cdn.jsdelivr.net/npm/zoom-vanilla.js/dist/zoom.css" rel="stylesheet">
+<div class="chapter-nav">
+<div class="prev"><a href="sea-ice-extent-anomalies-impact-interannual-variability-of-phytoplankton-chlorophyll-a-in-southern-ocean-frontal-zones.html"><span class="header-section-number">3</span> Sea Ice Extent Anomalies Impact Interannual Variability of Phytoplankton Chlorophyll-a in Southern Ocean Frontal Zones</a></div>
+<div class="next"><a href="future-trajectories-of-southern-ocean-phytoplankton-under-varied-climate-change-scenarios.html"><span class="header-section-number">5</span> Future Trajectories of Southern Ocean Phytoplankton Under Varied Climate Change Scenarios</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#deep-learning-based-reconstruction-of-southern-ocean-phytoplankton"><span class="header-section-number">4</span> Deep Learning-Based Reconstruction of Southern Ocean Phytoplankton</a></li>
+<li><a class="nav-link" href="#abstract-3"><span class="header-section-number">4.1</span> Abstract</a></li>
+<li><a class="nav-link" href="#introduction-2"><span class="header-section-number">4.2</span> Introduction</a></li>
+<li>
+<a class="nav-link" href="#data-and-methods-2"><span class="header-section-number">4.3</span> Data and Methods</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#physical-predictors-and-chl-a-variables"><span class="header-section-number">4.3.1</span> Physical predictors and Chl-a variables</a></li>
+<li><a class="nav-link" href="#data-pre-processing"><span class="header-section-number">4.3.2</span> Data Pre-processing</a></li>
+<li><a class="nav-link" href="#neural-network-scheme"><span class="header-section-number">4.3.3</span> Neural Network Scheme</a></li>
+<li><a class="nav-link" href="#permutation-based-explainability-of-the-neural-network"><span class="header-section-number">4.3.4</span> Permutation-based Explainability of the neural network</a></li>
+<li><a class="nav-link" href="#learning-settings"><span class="header-section-number">4.3.5</span> Learning settings</a></li>
+<li><a class="nav-link" href="#evaluation-framework"><span class="header-section-number">4.3.6</span> Evaluation Framework</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#results-1"><span class="header-section-number">4.4</span> Results</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#evaluation-of-loss-functions-mae-versus-mse"><span class="header-section-number">4.4.1</span> Evaluation of Loss Functions: MAE versus MSE</a></li>
+<li><a class="nav-link" href="#statistical-performances"><span class="header-section-number">4.4.2</span> Statistical Performances</a></li>
+<li><a class="nav-link" href="#spatial-and-temporal-variations-in-chl-a"><span class="header-section-number">4.4.3</span> Spatial and temporal variations in Chl-a</a></li>
+<li><a class="nav-link" href="#predictors-relative-importance-in-chl-a-reconstructions"><span class="header-section-number">4.4.4</span> Predictors’ relative importance in Chl-a reconstructions</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#discussion-1"><span class="header-section-number">4.5</span> Discussion</a></li>
+<li><a class="nav-link" href="#conclusions"><span class="header-section-number">4.6</span> Conclusions</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+          
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Long-Term Changes of Phytoplankton in the Southern Ocean</strong>" was written by Md Rony Golder. It was last built on August 2026.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Bookdown output
+docs/
+_book/
+_bookdown_files/
+
+# R/RStudio files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Knitr/Pandoc intermediate files
+*.knit.md
+*.utf8.md
+*.log
+*_cache/
+cache/
+
+# Temporary files
+*~
+*.tmp
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.pdf
+*.tex
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+
+# Keep source files only, ignore built outputs
+# Uncomment if you don't want to track the HTML output:
+# *.html

@@ -1,0 +1,19 @@
+book_filename: "phd_thesis"
+language:
+  ui:
+    chapter_name: "Chapter "
+delete_merged_file: true
+output_dir: "docs"
+
+rmd_files: [
+  "index.Rmd",
+  "01-introduction.Rmd",
+  "02-physical-drivers.Rmd",
+  "03-sea-ice.Rmd",
+  "04-deep-learning.Rmd",
+  "05-future-trajectories.Rmd",
+  "06-conclusions.Rmd",
+  "07-references.Rmd",
+  "08-appendix-a.Rmd",
+  "09-appendix-b.Rmd"
+]

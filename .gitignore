@@ -1,0 +1,15 @@
+# R/RStudio files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+_bookdown_files/
+INSTRUCTIONS.txt
+
+# System files
+.DS_Store
+Thumbs.db
+*~
+*.tmp
+.log
